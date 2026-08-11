@@ -1,0 +1,192 @@
+```html
+<br><br><br>
+
+<style>
+    .grad {
+        background-image: linear-gradient(to bottom right,
+                rgb(32, 168, 168),
+                rgb(219, 231, 237));
+        background-repeat: no-repeat;
+        background-size: 100%;
+        padding-bottom: 25px;
+    }
+</style>
+
+<div class="row" style="padding-top: 3%; padding-bottom:15%;
+background: url(assets/files/wall.jpg) no-repeat center center;
+background-attachment: fixed;
+background-size: cover; width:auto; height:auto;">
+
+    <div class="col-sm-4"></div>
+
+    <div class="col-sm-4">
+        <div class="card">
+            <div class="card-body shadow-lg grad">
+
+                <form>
+
+                    <h2 *ngIf="!form.data.id"
+                        class="text-primary font-weight-bold text-center">
+                        Add Event Registration
+                    </h2>
+
+                    <h2 *ngIf="form.data.id>0"
+                        class="text-primary font-weight-bold text-center">
+                        Update Event Registration
+                    </h2>
+
+                    <!-- Messages -->
+                    <div *ngIf="form.error && form.message != null"
+                        class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close"
+                            data-dismiss="alert">&times;</button>
+                        {{form.message}}
+                    </div>
+
+                    <div *ngIf="!form.error && form.message != null"
+                        class="alert alert-success alert-dismissible">
+                        <button type="button" class="close"
+                            data-dismiss="alert">&times;</button>
+                        {{form.message}}
+                    </div>
+
+                    <!-- Participant Name -->
+                    <div style="padding-top:3%">
+                        <span><b>Participant Name</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-user grey-text"></i>
+                                    </div>
+                                </div>
+
+                                <input type="text"
+                                    name="participantName"
+                                    [(ngModel)]="form.data.participantName"
+                                    class="form-control"
+                                    placeholder="Enter Participant Name">
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.participantName}}
+                        </span>
+                    </div>
+
+                    <!-- Event Name -->
+                    <div style="padding-top:3%">
+                        <span><b>Event Name</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-calendar grey-text"></i>
+                                    </div>
+                                </div>
+
+                                <input type="text"
+                                    name="eventName"
+                                    [(ngModel)]="form.data.eventName"
+                                    class="form-control"
+                                    placeholder="Enter Event Name">
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.eventName}}
+                        </span>
+                    </div>
+
+                    <!-- Event Date -->
+                    <div style="padding-top:3%">
+                        <span><b>Event Date</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-calendar-alt grey-text"></i>
+                                    </div>
+                                </div>
+
+                                <input type="date"
+                                    name="eventDate"
+                                    [(ngModel)]="form.data.eventDate" [ngModel]="form.data.eventDate | date:'yyyy-MM-dd'"
+                                    class="form-control">
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.eventDate}}
+                        </span>
+                    </div>
+
+                    <!-- Status -->
+                    <div style="padding-top:3%">
+                        <span><b>Status</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-info-circle grey-text"></i>
+                                    </div>
+                                </div>
+
+                                <select class="form-control"
+                                    name="status"
+                                    [(ngModel)]="form.data.status">
+
+                                    <option value="">Select Status</option>
+                                    <option value="Registered">Registered</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.status}}
+                        </span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="row pt-3 justify-content-center">
+
+                        <div class="col-auto">
+
+                            <button *ngIf="!form.data.id"
+                                (click)="submit()"
+                                class="btn btn-success mr-3">
+                                Save
+                            </button>
+
+                            <button *ngIf="form.data.id>0"
+                                (click)="submit()"
+                                class="btn btn-success mr-3">
+                                Update
+                            </button>
+
+                            <button type="button"
+                                (click)="forward('/eventList')"
+                                class="btn btn-warning">
+                                List
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+</div>
+```

@@ -1,0 +1,210 @@
+<br><br><br>
+
+<style>
+    .grad {
+        background-image: linear-gradient(to bottom right,
+                rgb(32, 168, 168),
+                rgb(219, 231, 237));
+        background-repeat: no-repeat;
+        background-size: 100%;
+        padding-bottom: 25px;
+    }
+</style>
+
+<div class="row" style="padding-top: 3%; padding-bottom:15%;
+background: url(assets/files/wall.jpg) no-repeat center center;
+background-attachment: fixed;
+background-size: cover; width:auto; height:auto;">
+
+    <div class="col-sm-4"></div>
+
+    <div class="col-sm-4">
+        <div class="card">
+            <div class="card-body shadow-lg grad">
+
+                <form>
+
+                    <h2 *ngIf="!form.data.id"
+                        class="text-primary font-weight-bold text-center">
+                        Add QR Scanner
+                    </h2>
+
+                    <h2 *ngIf="form.data.id>0"
+                        class="text-primary font-weight-bold text-center">
+                        Update QR Scanner
+                    </h2>
+
+                    <!-- Message -->
+
+                    <div *ngIf="form.error && form.message!=null"
+                        class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close"
+                            data-dismiss="alert">&times;</button>
+                        {{form.message}}
+                    </div>
+
+                    <div *ngIf="!form.error && form.message!=null"
+                        class="alert alert-success alert-dismissible">
+                        <button type="button" class="close"
+                            data-dismiss="alert">&times;</button>
+                        {{form.message}}
+                    </div>
+
+                    <!-- QR Code -->
+
+                    <div style="padding-top:3%">
+                        <span><b>QR Code</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-qrcode"></i>
+                                    </div>
+                                </div>
+
+                                <input type="text"
+                                    name="qrCode"
+                                    [(ngModel)]="form.data.qrCode"
+                                    class="form-control"
+                                    placeholder="Enter QR Code">
+
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.qrCode}}
+                        </span>
+
+                    </div>
+
+                    <!-- Scanned By -->
+
+                    <div style="padding-top:3%">
+                        <span><b>Scanned By</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-user"></i>
+                                    </div>
+                                </div>
+
+                                <input type="text"
+                                    name="scannedBy"
+                                    [(ngModel)]="form.data.scannedBy"
+                                    class="form-control"
+                                    placeholder="Enter Scanner Name">
+
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.scannedBy}}
+                        </span>
+
+                    </div>
+
+                    <!-- Scan Time -->
+
+                    <div style="padding-top:3%">
+                        <span><b>Scan Time</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                </div>
+
+                                <input type="datetime-local"
+                                    name="scanTime"
+                                    [(ngModel)]="form.data.scanTime"
+                                    class="form-control">
+
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.scanTime}}
+                        </span>
+
+                    </div>
+
+                    <!-- Status -->
+
+                    <div style="padding-top:3%">
+                        <span><b>Status</b></span>
+
+                        <div class="col-sm-12">
+                            <div class="input-group">
+
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="fa fa-check-circle"></i>
+                                    </div>
+                                </div>
+
+                                <select name="status"
+                                    [(ngModel)]="form.data.status"
+                                    class="form-control">
+
+                                    <option value="">--Select Status--</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Scanned">Scanned</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Rejected">Rejected</option>
+
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <span style="color:red">
+                            {{form.inputerror.status}}
+                        </span>
+
+                    </div>
+
+                    <!-- Buttons -->
+
+                    <div class="row pt-3 justify-content-center">
+
+                        <div class="col-auto">
+
+                            <button *ngIf="!form.data.id"
+                                (click)="submit()"
+                                class="btn btn-success mr-3">
+                                Save
+                            </button>
+
+                            <button *ngIf="form.data.id>0"
+                                (click)="submit()"
+                                class="btn btn-success mr-3">
+                                Update
+                            </button>
+
+                            <button type="button"
+                                (click)="forward('/qrscannerlist')"
+                                class="btn btn-warning">
+                                List
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+</div>
